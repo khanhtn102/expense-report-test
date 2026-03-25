@@ -1,0 +1,80 @@
+# ============================================================
+# .NET / ASP.NET Core
+# ============================================================
+
+## Build output
+bin/
+obj/
+
+## NuGet packages
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+!**/packages/repositories.config
+
+## Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docview
+
+## Rider / JetBrains
+.idea/
+
+## Test results
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+## Publish output
+publish/
+out/
+
+## EF Core design-time
+# (keep Migrations/ — they are source code)
+
+# ============================================================
+# ASP.NET Core
+# ============================================================
+
+## Developer secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/appsettings.*.local.json
+
+## Static file uploads (local storage)
+**/wwwroot/receipts/
+!**/wwwroot/receipts/.gitkeep
+
+# ============================================================
+# Secrets & credentials
+# ============================================================
+*.pfx
+*.p12
+*.key
+*.pem
+secrets.json
+.env
+.env.*
+
+# ============================================================
+# OS
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Docker
+# ============================================================
+docker-compose.override.yml
+
+# ============================================================
+# Logs
+# ============================================================
+*.log
+logs/

@@ -1,0 +1,55 @@
+<mat-card class="login-card">
+  <mat-card-header>
+    <mat-card-title>Sign In</mat-card-title>
+    <mat-card-subtitle>Welcome to Expense Report</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" type="email" placeholder="you@example.com" />
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')"
+          >Email is required</mat-error
+        >
+        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">Invalid email</mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Password</mat-label>
+        <input matInput formControlName="password" type="password" />
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')"
+          >Password is required</mat-error
+        >
+      </mat-form-field>
+
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        class="full-width"
+        [disabled]="loading"
+      >
+        <mat-spinner *ngIf="loading" diameter="20" class="inline-spinner"></mat-spinner>
+        <span *ngIf="!loading">Sign In</span>
+      </button>
+    </form>
+
+    <div class="divider-container">
+      <mat-divider></mat-divider>
+      <span class="divider-text">OR</span>
+      <mat-divider></mat-divider>
+    </div>
+
+    <button mat-stroked-button class="full-width sso-button" (click)="onSsoLogin()">
+      <mat-icon>login</mat-icon>
+      Sign in with Google (SSO)
+    </button>
+  </mat-card-content>
+
+  <mat-card-actions align="end">
+    <a mat-button routerLink="/register" color="accent">Don't have an account? Create one</a>
+  </mat-card-actions>
+</mat-card>

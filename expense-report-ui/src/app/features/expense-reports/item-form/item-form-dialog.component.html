@@ -1,0 +1,48 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit Expense Item' : 'Add Expense Item' }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Amount</mat-label>
+      <input matInput formControlName="amount" type="number" step="0.01" />
+      <mat-error *ngIf="form.get('amount')?.hasError('required')">Amount is required</mat-error>
+      <mat-error *ngIf="form.get('amount')?.hasError('min')">Amount must be positive</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Currency</mat-label>
+      <mat-select formControlName="currency">
+        <mat-option *ngFor="let c of currencies" [value]="c">{{ c }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        <mat-option *ngFor="let c of categories" [value]="c">{{ c }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Merchant Name</mat-label>
+      <input matInput formControlName="merchantName" />
+      <mat-error *ngIf="form.get('merchantName')?.hasError('required')"
+        >Merchant is required</mat-error
+      >
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Transaction Date</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="transactionDate" />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancel</button>
+  <button mat-raised-button color="primary" (click)="onSave()" [disabled]="loading || form.invalid">
+    Save
+  </button>
+</mat-dialog-actions>

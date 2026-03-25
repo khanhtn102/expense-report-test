@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Authorization/">
+    <Project Path="Modules/Authorization/Authorization/Authorization.csproj" />
+  </Folder>
+  <Folder Name="/Modules/ExpenseReport/">
+    <Project Path="Modules/ExpenseReport/ExpenseReport/ExpenseReport.csproj" />
+  </Folder>
+  <Folder Name="/Tests/" />
+  <Folder Name="/Tests/UnitTests/">
+    <Project Path="Tests/UnitTests/Expense.Domain.Tests/Expense.Domain.Tests.csproj" />
+    <Project Path="Tests/UnitTests/Expense.Command.Tests/Expense.Command.Tests.csproj" />
+    <Project Path="Tests/UnitTests/Expense.Query.Tests/Expense.Query.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/IntegrationTests/">
+    <Project Path="Tests/IntegrationTests/Expense.Infrastructure.Tests/Expense.Infrastructure.Tests.csproj" />
+    <Project Path="Tests/IntegrationTests/Expense.Api.Tests/Expense.Api.Tests.csproj" />
+    <Project Path="Tests/IntegrationTests/Expense.Architecture.Tests/Expense.Architecture.Tests.csproj" />
+  </Folder>
+  <Project Path="Expense.Api/Expense.Api.csproj" />
+  <Project Path="Expense.Shared.Contracts/Expense.Shared.Contracts.csproj" />
+  <Project Path="Expense.Shared.Messaging/Expense.Shared.Messaging.csproj" />
+  <Project Path="Expense.Shared/Expense.Shared.csproj" />
+</Solution>

@@ -1,0 +1,62 @@
+<mat-spinner *ngIf="loading" diameter="40" class="center-spinner"></mat-spinner>
+
+<div *ngIf="!loading && report" class="detail-container">
+  <div class="header">
+    <button mat-icon-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h2>{{ report.title }}</h2>
+    <mat-chip [color]="getStatusColor(report.status)" selected>{{ report.status }}</mat-chip>
+  </div>
+
+  <mat-card class="info-card">
+    <mat-card-content>
+      <p *ngIf="report.description"><strong>Description:</strong> {{ report.description }}</p>
+      <p><strong>Total Amount:</strong> {{ report.totalAmount | currency }}</p>
+      <p><strong>Owner:</strong> {{ report.userId }}</p>
+    </mat-card-content>
+
+    <mat-card-actions *ngIf="isSubmitted">
+      <button mat-raised-button color="primary" (click)="approve()">
+        <mat-icon>check_circle</mat-icon> Approve
+      </button>
+      <button mat-raised-button color="warn" (click)="reject()">
+        <mat-icon>cancel</mat-icon> Reject
+      </button>
+    </mat-card-actions>
+  </mat-card>
+
+  <h3>Expense Items</h3>
+
+  <div *ngIf="report.items.length === 0" class="empty-state">No expense items.</div>
+
+  <table mat-table [dataSource]="report.items" *ngIf="report.items.length > 0" class="full-width">
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef>Category</th>
+      <td mat-cell *matCellDef="let item">{{ item.category }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="merchantName">
+      <th mat-header-cell *matHeaderCellDef>Merchant</th>
+      <td mat-cell *matCellDef="let item">{{ item.merchantName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="amount">
+      <th mat-header-cell *matHeaderCellDef>Amount</th>
+      <td mat-cell *matCellDef="let item">{{ item.amount | currency }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="currency">
+      <th mat-header-cell *matHeaderCellDef>Currency</th>
+      <td mat-cell *matCellDef="let item">{{ item.currency }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="transactionDate">
+      <th mat-header-cell *matHeaderCellDef>Date</th>
+      <td mat-cell *matCellDef="let item">{{ item.transactionDate }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="itemColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: itemColumns"></tr>
+  </table>
+</div>

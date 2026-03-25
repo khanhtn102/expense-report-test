@@ -1,0 +1,50 @@
+# ============================================================
+# .NET solution (delegate to expense-report/.gitignore)
+# ============================================================
+expense-report/bin/
+expense-report/publish/
+expense-report/packages/
+expense-report/obj/
+expense-report/**/bin/
+expense-report/**/obj/
+expense-report/**/appsettings.Development.json
+expense-report/**/appsettings.Local.json
+expense-report/**/appsettings.*.local.json
+expense-report/**/wwwroot/receipts/
+!expense-report/**/wwwroot/receipts/.gitkeep
+
+# ============================================================
+# Secrets & credentials
+# ============================================================
+*.pfx
+*.p12
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+secrets.json
+
+# ============================================================
+# Claude Code
+# ============================================================
+.claude/settings.local.json
+.claude/memory/
+
+# ============================================================
+# OS
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ============================================================
+# Logs
+# ============================================================
+*.log
+logs/
+
+# ============================================================
+# Docker
+# ============================================================
+docker-compose.override.yml

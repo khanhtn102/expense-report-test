@@ -1,0 +1,79 @@
+services:
+
+  # ── Infrastructure ──────────────────────────────────────────
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: expense-report-db
+    user: root
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${DB_SA_PASSWORD}"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S 127.0.0.1 -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  servicebus-emulator:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
+    container_name: expense-report-servicebus
+    environment:
+      ACCEPT_EULA: "Y"
+      SQL_SERVER: sqlserver
+      MSSQL_SA_PASSWORD: "${DB_SA_PASSWORD}"
+    ports:
+      - "5672:5672"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  # ── Backend (.NET 8 API) ────────────────────────────────────
+
+  backend:
+    build:
+      context: ./expense-report
+      dockerfile: Dockerfile
+    container_name: expense-report-api
+    ports:
+      - "5000:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      Database__ConnectionString: "Server=sqlserver,1433;Initial Catalog=expense-report;User Id=sa;Password=${DB_SA_PASSWORD};TrustServerCertificate=True"
+      Identity__ClientId: "${AUTH0_CLIENT_ID}"
+      Identity__ClientSecret: "${AUTH0_CLIENT_SECRET}"
+      Identity__MetadataUri: "${AUTH0_METADATA_URI}"
+      Identity__AuthorizeUri: "${AUTH0_AUTHORIZE_URI}"
+      Identity__TokenUri: "${AUTH0_TOKEN_URI}"
+      Identity__RedirectUri: "${AUTH0_REDIRECT_URI}"
+      Jwt__SecretKey: "${JWT_SECRET_KEY}"
+      Jwt__Issuer: "${JWT_ISSUER}"
+      Jwt__Audience: "${JWT_AUDIENCE}"
+      Jwt__ExpirationMinutes: "${JWT_EXPIRATION_MINUTES}"
+      Session__TimeoutMinutes: "${SESSION_TIMEOUT_MINUTES}"
+      AzureServiceBus__ConnectionString: "Endpoint=sb://servicebus-emulator:5672;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+      servicebus-emulator:
+        condition: service_started
+
+  # ── Frontend (Angular 18 + nginx) ──────────────────────────
+
+  frontend:
+    build:
+      context: ./expense-report-ui
+      dockerfile: Dockerfile
+    container_name: expense-report-ui
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+
+volumes:
+  sqlserver_data:

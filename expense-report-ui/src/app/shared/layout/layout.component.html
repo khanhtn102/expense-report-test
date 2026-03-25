@@ -1,0 +1,36 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span>Expense Report</span>
+  <span class="spacer"></span>
+  <ng-container *ngIf="authService.isAuthenticated">
+    <span class="user-email">{{ userEmail }}</span>
+    <button mat-icon-button (click)="logout()" matTooltip="Logout">
+      <mat-icon>logout</mat-icon>
+    </button>
+  </ng-container>
+</mat-toolbar>
+
+<mat-sidenav-container class="sidenav-container" *ngIf="authService.isAuthenticated">
+  <mat-sidenav mode="side" opened class="sidenav">
+    <mat-nav-list>
+      <a mat-list-item routerLink="/reports" routerLinkActive="active">
+        <mat-icon matListItemIcon>receipt_long</mat-icon>
+        <span matListItemTitle>My Reports</span>
+      </a>
+      <ng-container *ngIf="isAdmin">
+        <mat-divider></mat-divider>
+        <div class="nav-section-header">Admin</div>
+        <a mat-list-item routerLink="/admin/reports" routerLinkActive="active">
+          <mat-icon matListItemIcon>admin_panel_settings</mat-icon>
+          <span matListItemTitle>All Reports</span>
+        </a>
+      </ng-container>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content class="content">
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+<div *ngIf="!authService.isAuthenticated" class="auth-content">
+  <router-outlet></router-outlet>
+</div>

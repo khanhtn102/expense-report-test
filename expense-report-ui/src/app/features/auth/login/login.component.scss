@@ -1,0 +1,40 @@
+.login-card {
+  width: 400px;
+  padding: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.error-message {
+  color: #f44336;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.divider-container {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+
+  mat-divider {
+    flex: 1;
+  }
+}
+
+.divider-text {
+  padding: 0 16px;
+  color: rgba(0, 0, 0, 0.54);
+  font-size: 13px;
+}
+
+.sso-button {
+  mat-icon {
+    margin-right: 8px;
+  }
+}
+
+.inline-spinner {
+  display: inline-block;
+}

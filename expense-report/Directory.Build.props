@@ -1,0 +1,21 @@
+<Project>
+
+  <PropertyGroup>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference
+      Include="StyleCop.Analyzers"
+      Version="1.2.0-beta.556"
+      PrivateAssets="all"
+      Condition="$(MSBuildProjectExtension) == '.csproj'" />
+    <PackageReference
+      Include="SonarAnalyzer.CSharp"
+      Version="10.6.0.109712"
+      PrivateAssets="all"
+      Condition="$(MSBuildProjectExtension) == '.csproj'" />
+  </ItemGroup>
+
+</Project>
