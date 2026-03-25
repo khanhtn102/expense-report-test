@@ -312,6 +312,8 @@ Claude Code loads the following rules from `.claude/rules/` on every session. Th
 | `conventional-commits.md` | Commit message format, type/scope vocabulary |
 | `object-calisthenics.md` | One level of indentation, no else, first-class collections, small entities |
 | `follow-up-question.md` | Claude must reach 97% confidence before generating code — asks clarifying questions first |
+| `angular-developer.md` | Angular best practices, component/signal/form patterns, routing, DI, testing, and reference docs |
+| `angular-new-app.md` | Angular CLI project scaffolding workflow, `ng new` execution rules, code generation conventions |
 
 ---
 
